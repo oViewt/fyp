@@ -1,0 +1,122 @@
+[
+  {
+    "food_key": "nasi_lemak",
+    "food_name": "Nasi Lemak",
+    "calories": 400,
+    "carbs": 50,
+    "protein": 13,
+    "fat": 14,
+    "serving_size": "1 plate (350g)",
+    "description": "A classic Malaysian dish of fragrant coconut milk rice served with sambal, fried anchovies, peanuts, cucumber, and a boiled or fried egg.",
+    "region": "National",
+    "category": "Rice"
+  },
+  {
+    "food_key": "roti_canai",
+    "food_name": "Roti Canai",
+    "calories": 300,
+    "carbs": 46,
+    "protein": 8,
+    "fat": 10,
+    "serving_size": "2 pieces (200g)",
+    "description": "A flaky, crispy flatbread of Indian origin, commonly served with dhal curry or fish curry. A staple at Malaysian mamak stalls.",
+    "region": "National",
+    "category": "Bread"
+  },
+  {
+    "food_key": "apam_balik",
+    "food_name": "Apam Balik",
+    "calories": 250,
+    "carbs": 40,
+    "protein": 4,
+    "fat": 8,
+    "serving_size": "1 piece (150g)",
+    "description": "A folded Malaysian turnover pancake filled with crushed peanuts, sugar, and sweet corn. A popular street snack.",
+    "region": "National",
+    "category": "Snack"
+  },
+  {
+    "food_key": "beef_rendang",
+    "food_name": "Beef Rendang",
+    "calories": 350,
+    "carbs": 10,
+    "protein": 30,
+    "fat": 20,
+    "serving_size": "1 serving (200g)",
+    "description": "A rich and tender slow-cooked dry beef curry made with a blend of lemongrass, galangal, garlic, and coconut milk. Often served at festive occasions.",
+    "region": "National",
+    "category": "Meat"
+  },
+  {
+    "food_key": "cendol",
+    "food_name": "Cendol",
+    "calories": 200,
+    "carbs": 45,
+    "protein": 2,
+    "fat": 5,
+    "serving_size": "1 bowl (300ml)",
+    "description": "A refreshing Malaysian dessert made with shaved ice, coconut milk, palm sugar syrup, and green rice flour jelly noodles.",
+    "region": "National",
+    "category": "Dessert"
+  },
+  {
+    "food_key": "char_kway_teow",
+    "food_name": "Char Kway Teow",
+    "calories": 500,
+    "carbs": 60,
+    "protein": 15,
+    "fat": 25,
+    "serving_size": "1 plate (400g)",
+    "description": "Stir-fried flat rice noodles cooked over high heat with prawns, Chinese sausage, eggs, bean sprouts, and dark soy sauce. A Penang hawker favourite.",
+    "region": "Penang",
+    "category": "Noodles"
+  },
+  {
+    "food_key": "laksa",
+    "food_name": "Laksa",
+    "calories": 450,
+    "carbs": 55,
+    "protein": 20,
+    "fat": 15,
+    "serving_size": "1 bowl (450ml)",
+    "description": "A spicy coconut milk noodle soup with a rich, aromatic curry broth, typically served with prawns, fish cake, tofu puffs, and bean sprouts.",
+    "region": "National",
+    "category": "Noodles"
+  },
+  {
+    "food_key": "mee_goreng_mamak",
+    "food_name": "Mee Goreng Mamak",
+    "calories": 480,
+    "carbs": 65,
+    "protein": 12,
+    "fat": 20,
+    "serving_size": "1 plate (380g)",
+    "description": "Mamak-style fried yellow noodles tossed in a spiced tomato and chilli sauce with egg, tofu, potatoes, and bean sprouts. A mamak restaurant staple.",
+    "region": "National",
+    "category": "Noodles"
+  },
+  {
+    "food_key": "nasi_kerabu",
+    "food_name": "Nasi Kerabu",
+    "calories": 380,
+    "carbs": 50,
+    "protein": 15,
+    "fat": 10,
+    "serving_size": "1 plate (350g)",
+    "description": "A Kelantanese specialty of blue-hued rice (coloured with butterfly pea flower) served with fresh herbs, salted egg, crackers, and grilled fish.",
+    "region": "Kelantan",
+    "category": "Rice"
+  },
+  {
+    "food_key": "satay",
+    "food_name": "Satay",
+    "calories": 180,
+    "carbs": 5,
+    "protein": 20,
+    "fat": 10,
+    "serving_size": "5 skewers (150g)",
+    "description": "Skewered and grilled marinated meat (chicken or beef) served with a rich peanut dipping sauce, compressed rice cakes, cucumber, and onion.",
+    "region": "National",
+    "category": "Grilled"
+  }
+]

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakanAI — Malaysian Food Calorie Estimator</title>
+  <meta name="description" content="Upload a photo of your Malaysian meal and instantly get the food name, confidence level, and full nutrition breakdown powered by AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-flag">🇲🇾</span>
+        <span class="logo-text">MakanAI</span>
+      </div>
+      <p class="header-tagline">Malaysian Food Recognition &amp; Calorie Estimator</p>
+    </div>
+  </header>
+
+  <!-- ── HERO ───────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">What did you eat today?</h1>
+      <p class="hero-subtitle">
+        Upload a photo of your Malaysian meal — our AI will identify the dish
+        and give you a full nutrition breakdown in seconds.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── MAIN CONTENT ───────────────────────────────────────── -->
+  <main class="main-content">
+    <div class="card upload-card">
+
+      <!-- Upload Zone -->
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Click or drag a food photo here to upload">
+        <div class="drop-zone-inner" id="dropZoneContent">
+          <div class="upload-icon" aria-hidden="true">📸</div>
+          <p class="drop-primary">Drag &amp; drop your food photo here</p>
+          <p class="drop-secondary">or</p>
+          <label for="fileInput" class="btn btn-outline">Browse Photo</label>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <p class="drop-hint">Supports JPG, PNG, WEBP</p>
+        </div>
+
+        <!-- Preview shown after image selected -->
+        <div class="drop-zone-preview hidden" id="previewWrapper">
+          <img id="previewImg" src="" alt="Selected food photo" class="preview-image" />
+          <button id="changeBtn" class="btn btn-ghost" type="button">Change Photo</button>
+        </div>
+      </div>
+
+      <!-- Analyse Button -->
+      <button id="analyseBtn" class="btn btn-primary btn-full" type="button" disabled>
+        <span id="btnText">🔍 Analyse Food</span>
+        <span id="btnSpinner" class="spinner hidden" aria-hidden="true"></span>
+      </button>
+
+    </div>
+
+    <!-- ── RESULT CARD (hidden until result arrives) ── -->
+    <div id="resultCard" class="card result-card hidden" role="region" aria-live="polite" aria-label="Analysis result">
+
+      <!-- Not-food warning -->
+      <div id="warningResult" class="warning-box hidden">
+        <span class="warning-icon">⚠️</span>
+        <div>
+          <p class="warning-title">No food detected</p>
+          <p class="warning-body" id="warningDesc"></p>
+        </div>
+      </div>
+
+      <!-- Food result -->
+      <div id="foodResult" class="hidden">
+        <div class="result-header">
+          <div>
+            <h2 id="foodName" class="food-name"></h2>
+            <div class="confidence-row">
+              <span class="confidence-label">AI Confidence</span>
+              <div class="confidence-bar-wrap">
+                <div id="confidenceBar" class="confidence-bar"></div>
+              </div>
+              <span id="confidenceText" class="confidence-value"></span>
+            </div>
+          </div>
+          <div id="resultBadge" class="result-badge">✅</div>
+        </div>
+
+        <p id="foodDesc" class="food-desc"></p>
+
+        <!-- Nutrition Grid -->
+        <div class="nutrition-grid" role="list">
+          <div class="nutrition-tile" role="listitem">
+            <span class="tile-icon">🔥</span>
+            <span class="tile-label">Calories</span>
+            <span class="tile-value" id="valCalories">—</span>
+            <span class="tile-unit">kcal</span>
+          </div>
+          <div class="nutrition-tile" role="listitem">
+            <span class="tile-icon">🍚</span>
+            <span class="tile-label">Carbohydrates</span>
+            <span class="tile-value" id="valCarbs">—</span>
+            <span class="tile-unit">g</span>
+          </div>
+          <div class="nutrition-tile" role="listitem">
+            <span class="tile-icon">🥩</span>
+            <span class="tile-label">Protein</span>
+            <span class="tile-value" id="valProtein">—</span>
+            <span class="tile-unit">g</span>
+          </div>
+          <div class="nutrition-tile" role="listitem">
+            <span class="tile-icon">🛢️</span>
+            <span class="tile-label">Fat</span>
+            <span class="tile-value" id="valFat">—</span>
+            <span class="tile-unit">g</span>
+          </div>
+        </div>
+
+        <p class="result-disclaimer">
+          * Nutrition values are estimates based on a standard single serving.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ── SUPPORTED FOODS ───────────────────────────────────── -->
+    <section class="supported-section" aria-labelledby="supported-heading">
+      <h2 id="supported-heading" class="section-title">Supported Malaysian Dishes</h2>
+      <div class="food-chips" role="list">
+        <span class="chip" role="listitem">🥞 Apam Balik</span>
+        <span class="chip" role="listitem">🍖 Beef Rendang</span>
+        <span class="chip" role="listitem">🍧 Cendol</span>
+        <span class="chip" role="listitem">🍜 Char Kway Teow</span>
+        <span class="chip" role="listitem">🍲 Laksa</span>
+        <span class="chip" role="listitem">🍝 Mee Goreng Mamak</span>
+        <span class="chip" role="listitem">🍙 Nasi Kerabu</span>
+        <span class="chip" role="listitem">🍛 Nasi Lemak</span>
+        <span class="chip" role="listitem">🫓 Roti Canai</span>
+        <span class="chip" role="listitem">🍢 Satay</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>MakanAI — CSIT321 Final Year Project &nbsp;|&nbsp; Powered by EfficientNet-B0 &amp; FastAPI</p>
+    <p class="footer-note">This system is a prototype. Nutrition values are estimates only.</p>
+  </footer>
+
+  <!-- ── ERROR TOAST ────────────────────────────────────────── -->
+  <div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
